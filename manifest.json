@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "ThreadCraft AI: Article to X, Threads, Telegram, WhatsApp & LinkedIn",
   "short_name": "ThreadCraft AI",
-  "version": "2.0.0",
-  "description": "Turn any article or webpage into viral posts for X (Twitter), Threads, Telegram, WhatsApp, LinkedIn in 1 click using Gemini AI.",
+  "version": "2.1.0",
+  "description": "Turn any article or webpage into viral posts for X, Threads, Telegram, WhatsApp, LinkedIn in 1 click using Gemini AI. Multi-language + Steal My Style.",
   "permissions": [
     "activeTab",
     "scripting",
