@@ -19,7 +19,7 @@
     </div>
   </header>
 
-  <!-- Settings Drawer (Minimalist with optional "Remember Key" toggle) -->
+  <!-- Settings Drawer -->
   <section id="settingsPanel" class="settings-drawer hidden">
     <div class="input-row">
       <input type="password" id="apiKeyInput" placeholder="Вставьте Gemini API ключ (AIzaSy...)" autocomplete="off" />
@@ -28,27 +28,49 @@
     </div>
     
     <div class="settings-row">
-      <label class="checkbox-label" title="Сохраняет ключ в зашифрованном chrome.storage.local браузера">
+      <label class="checkbox-label" title="Сохраняет ключ в chrome.storage.local">
         <input type="checkbox" id="rememberKeyCheckbox" checked />
         <span>Запомнить ключ безопасно в браузере</span>
       </label>
       <button id="saveKeyBtn" class="save-btn">Сохранить</button>
     </div>
+
+    <div class="lang-row">
+      <label for="outputLangSelect">Язык постов:</label>
+      <select id="outputLangSelect">
+        <option value="ru">Русский</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="pt">Português</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="it">Italiano</option>
+        <option value="tr">Türkçe</option>
+        <option value="pl">Polski</option>
+        <option value="uk">Українська</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="zh">中文 (简体)</option>
+        <option value="ar">العربية</option>
+        <option value="hi">हिन्दी</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="nl">Nederlands</option>
+      </select>
+    </div>
     <div id="settingsStatus" class="status-tip"></div>
   </section>
 
-  <!-- Main Action -->
   <main class="main-content">
     <div class="page-strip">
       <span id="pageTitle" class="page-title">Считывание статьи...</span>
-      <button id="refreshBtn" class="mini-icon-btn" title="Обновить страницу">↻</button>
+      <button id="refreshBtn" class="mini-icon-btn" title="Обновить">↻</button>
     </div>
 
     <button id="repurposeBtn" class="generate-btn">
       ✨ Упаковать статью в посты
     </button>
 
-    <!-- Clean Tab Navigation -->
     <nav class="tabs-nav">
       <button class="tab active" data-tab="telegram_post">Telegram</button>
       <button class="tab" data-tab="whatsapp_post">WhatsApp</button>
@@ -57,17 +79,15 @@
       <button class="tab" data-tab="linkedin_post">LinkedIn</button>
     </nav>
 
-    <!-- Editor / Result -->
     <div class="editor-wrap">
       <div class="editor-top">
         <span id="activeFormatLabel" class="format-label">Telegram Дайджест</span>
         <button id="copyBtn" class="copy-btn">📋 Скопировать</button>
       </div>
-      <textarea id="outputEditor" placeholder="Здесь появится готовый пост. Можно сразу редактировать..."></textarea>
+      <textarea id="outputEditor" placeholder="Здесь появится готовый пост..."></textarea>
       <div id="statusIndicator" class="engine-status">Готов к работе</div>
     </div>
 
-    <!-- Quick 1-Click Share Strip -->
     <div class="share-strip">
       <button class="share-tag tg" data-network="telegram">Telegram</button>
       <button class="share-tag wa" data-network="whatsapp">WhatsApp</button>
@@ -78,7 +98,6 @@
     </div>
   </main>
 
-  <!-- Clean Footer with Dev Link -->
   <footer class="footer">
     <a href="https://fess.by" target="_blank" rel="noopener noreferrer" class="dev-link">
       Разработчик: <b>fess.by</b>
