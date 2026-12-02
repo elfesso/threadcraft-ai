@@ -1,7 +1,8 @@
 const state = {
   currentTab: "telegram_post",
   extractedArticle: null,
-  sessionApiKey: "", // In-memory key if user unchecks "remember"
+  sessionApiKey: "",
+  outputLang: "ru",
   generatedPosts: {
     telegram_post: "",
     whatsapp_post: "",
@@ -9,6 +10,27 @@ const state = {
     threads_post: "",
     linkedin_post: ""
   }
+};
+
+const LANG_NAMES = {
+  ru: "русском",
+  en: "English",
+  es: "español",
+  pt: "português",
+  de: "Deutsch",
+  fr: "français",
+  it: "italiano",
+  tr: "Türkçe",
+  pl: "polski",
+  uk: "українською",
+  ja: "日本語",
+  ko: "한국어",
+  zh: "中文",
+  ar: "العربية",
+  hi: "हिन्दी",
+  id: "Bahasa Indonesia",
+  vi: "Tiếng Việt",
+  nl: "Nederlands"
 };
 
 const formatNames = {
@@ -29,16 +51,20 @@ async function initSettings() {
   const cfg = window.THREADCRAFT_CONFIG || {};
   let stored = {};
   try {
-    stored = await chrome.storage.local.get(["geminiApiKey", "rememberApiKey"]);
+    stored = await chrome.storage.local.get(["geminiApiKey", "rememberApiKey", "outputLang"]);
   } catch (_) {}
 
   const apiKeyInput = document.getElementById("apiKeyInput");
   const rememberCheckbox = document.getElementById("rememberKeyCheckbox");
   const keyDot = document.getElementById("keyIndicator");
+  const langSelect = document.getElementById("outputLangSelect");
 
-  // Default remember is true unless explicitly false
   const shouldRemember = stored.rememberApiKey !== false;
   rememberCheckbox.checked = shouldRemember;
+
+  const savedLang = stored.outputLang || cfg.DEFAULT_LANGUAGE || "ru";
+  state.outputLang = savedLang;
+  if (langSelect) langSelect.value = savedLang;
 
   let activeKey = "";
   if (shouldRemember && stored.geminiApiKey) {
@@ -80,14 +106,10 @@ function bindEvents() {
     state.sessionApiKey = key;
 
     if (shouldRemember) {
-      await chrome.storage.local.set({
-        geminiApiKey: key,
-        rememberApiKey: true
-      });
+      await chrome.storage.local.set({ geminiApiKey: key, rememberApiKey: true });
       statusTip.textContent = key ? "✅ Ключ безопасно сохранен в браузере" : "Ключ очищен";
       statusTip.style.color = "#34d399";
     } else {
-      // Clear from storage, keep only in memory for this session
       await chrome.storage.local.remove("geminiApiKey");
       await chrome.storage.local.set({ rememberApiKey: false });
       statusTip.textContent = key ? "🔒 Ключ сохранен только на текущую сессию" : "Ключ очищен";
@@ -131,6 +153,19 @@ function bindEvents() {
   document.querySelectorAll(".share-tag").forEach((btn) => {
     btn.addEventListener("click", () => shareToNetwork(btn.dataset.network));
   });
+
+  const langSelect = document.getElementById("outputLangSelect");
+  if (langSelect) {
+    langSelect.addEventListener("change", async (e) => {
+      state.outputLang = e.target.value;
+      await chrome.storage.local.set({ outputLang: state.outputLang });
+      const statusTip = document.getElementById("settingsStatus");
+      if (statusTip) {
+        statusTip.textContent = `🌐 Язык постов: ${LANG_NAMES[state.outputLang] || state.outputLang}`;
+        statusTip.style.color = "#34d399";
+      }
+    });
+  }
 }
 
 async function extractCurrentPage() {
@@ -148,34 +183,13 @@ async function extractCurrentPage() {
       func: () => {
         try {
           const clone = document.body.cloneNode(true);
-          const junk = [
-            "script", "style", "noscript", "iframe", "svg", "nav", "footer",
-            "header", "aside", ".ads", ".advertisement", "[role='banner']",
-            "[role='navigation']", ".sidebar", ".comments"
-          ];
+          const junk = ["script", "style", "noscript", "iframe", "svg", "nav", "footer", "header", "aside", ".ads", ".advertisement", "[role='banner']", "[role='navigation']", ".sidebar", ".comments"];
           junk.forEach((sel) => clone.querySelectorAll(sel).forEach((el) => el.remove()));
-
-          const article =
-            clone.querySelector("article") ||
-            clone.querySelector("main") ||
-            clone.querySelector("[role='main']") ||
-            clone;
-
-          const rawText = (article.innerText || clone.innerText || "")
-            .replace(/\n{3,}/g, "\n\n")
-            .trim();
-
-          return {
-            title: document.title || "Статья",
-            url: window.location.href,
-            content: rawText.slice(0, 16000)
-          };
+          const article = clone.querySelector("article") || clone.querySelector("main") || clone.querySelector("[role='main']") || clone;
+          const rawText = (article.innerText || clone.innerText || "").replace(/\n{3,}/g, "\n\n").trim();
+          return { title: document.title || "Статья", url: window.location.href, content: rawText.slice(0, 16000) };
         } catch (_) {
-          return {
-            title: document.title || "Статья",
-            url: window.location.href,
-            content: document.body.innerText.slice(0, 12000)
-          };
+          return { title: document.title || "Статья", url: window.location.href, content: document.body.innerText.slice(0, 12000) };
         }
       }
     });
@@ -216,21 +230,24 @@ async function handleRepurpose() {
 
     statusEl.textContent = "Генерация через Gemini...";
 
-    const prompt = `Ты — лучший контент-маркетолог и автор для Telegram, WhatsApp, X (Twitter), Threads и LinkedIn.
-Упакуй ключевой смысл и инсайты следующей статьи в 5 готовых к публикации форматов на русском языке.
+    const langName = LANG_NAMES[state.outputLang] || state.outputLang;
 
-НАЗВАНИЕ: ${article.title}
-ССЫЛКА: ${article.url || ""}
-ТЕКСТ:
+    const prompt = `You are the best content marketer and social media writer for Telegram, WhatsApp, X (Twitter), Threads and LinkedIn.
+Repackage the key insights of the following article into 5 ready-to-publish formats.
+Write ALL content in ${langName} language.
+
+TITLE: ${article.title}
+URL: ${article.url || ""}
+TEXT:
 ${article.content.slice(0, 14000)}
 
-Верни СТРОГО валидный JSON (без бэктиков \\`\\`\\`json) со следующими 5 ключами:
+Return STRICTLY valid JSON (no markdown backticks) with these 5 keys:
 {
-  "telegram_post": "Дайджест-пост для Telegram с жирным цепляющим заголовком, 3-4 ключевыми тезисами, главным выводом и ссылкой в конце.",
-  "whatsapp_post": "Сообщение для пересылки в WhatsApp (*жирный заголовок*, короткие понятные тезисы с эмодзи, ссылка на источник).",
-  "x_thread": "Виральный тред для X (Twitter) из 5 твитов, разделенных '\\n\\n---\\n\\n'. Первый твит — сильный крючок. Нумерация 1/, 2/...",
-  "threads_post": "Разговорный живой пост для Threads из 3 частей, разделенных '\\n\\n---\\n\\n', вызывающий желание комментировать.",
-  "linkedin_post": "Экспертный структурированный пост для LinkedIn / FB с личным мнением, разбором и вопросом для дискуссии."
+  "telegram_post": "Digest-style post for Telegram with a bold catchy headline, 3-4 key points, main takeaway and the link at the end.",
+  "whatsapp_post": "Message for WhatsApp (*bold headline*, short clear points with emojis, source link).",
+  "x_thread": "Viral X/Twitter thread of 5 tweets separated by '\\n\\n---\\n\\n'. First tweet is a strong hook. Number them 1/, 2/...",
+  "threads_post": "Conversational living post for Threads in 3 parts separated by '\\n\\n---\\n\\n' that invites comments.",
+  "linkedin_post": "Expert structured post for LinkedIn/FB with personal opinion, analysis and a discussion question."
 }`;
 
     const raw = await callGemini(apiKey, prompt);
