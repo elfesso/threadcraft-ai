@@ -1,2 +1,82 @@
-# threadcraft-ai
-ThreadCraft AI — Chrome extension that turns any article into viral posts for X, Threads, Telegram, WhatsApp &amp; LinkedIn using Gemini AI. One-click repurposing.
+# ThreadCraft AI
+
+**Chrome-расширение**, которое за 1 клик превращает любую статью в готовые посты для:
+
+- Telegram
+- WhatsApp
+- X (Twitter) — треды
+- Threads
+- LinkedIn
+
+Работает на **Gemini API**.
+
+---
+
+## ✨ Возможности
+
+- Читает текст со страницы (Medium, Habr, Substack, VC, новости и т.д.)
+- Генерирует 5 форматов сразу
+- Редактируемый результат
+- 1-клик шаринг в соцсети
+- Безопасное хранение API-ключа (можно не сохранять)
+- Минималистичный интерфейс
+
+**Версия:** 2.0.0
+
+---
+
+## 🚀 Установка (для разработки)
+
+1. Скачай или клонируй репозиторий
+2. Открой Chrome → `chrome://extensions`
+3. Включи **Режим разработчика**
+4. Нажми **Загрузить распакованное расширение**
+5. Выбери папку с файлами расширения
+
+---
+
+## 🔑 Настройка API-ключа
+
+1. Получи ключ на [Google AI Studio](https://aistudio.google.com/apikey)
+2. Открой боковую панель расширения
+3. Нажми ⚙️ и вставь ключ
+4. Можно включить «Запомнить ключ безопасно в браузере»
+
+---
+
+## 📁 Структура
+
+```
+├── manifest.json
+├── background.js
+├── sidepanel.html
+├── sidepanel.js
+├── sidepanel.css
+├── config.js
+└── icons/
+    ├── icon16.png
+    ├── icon48.png
+    └── icon128.png
+```
+
+---
+
+## 🛠 Roadmap
+
+- [ ] Переключатель языка (RU / EN)
+- [ ] Steal My Style (обучение на примерах твоего стиля)
+- [ ] Поддержка Reddit / Facebook / VK более глубокая
+- [ ] Автопостер-агент (отдельный модуль)
+- [ ] Публикация в Chrome Web Store
+
+---
+
+## 👤 Автор
+
+[fess.by](https://fess.by) · [@elfesso](https://github.com/elfesso)
+
+---
+
+## Лицензия
+
+MIT
