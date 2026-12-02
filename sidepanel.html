@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThreadCraft AI</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <!-- Ultra-clean header -->
+  <header class="header">
+    <div class="logo-group">
+      <img src="icons/icon48.png" alt="Logo" class="logo" />
+      <span class="app-name">ThreadCraft</span>
+    </div>
+    <div class="header-actions">
+      <span id="keyIndicator" class="key-dot" title="Статус API ключа"></span>
+      <button id="toggleSettingsBtn" class="icon-btn" title="Настройки API">⚙️</button>
+    </div>
+  </header>
+
+  <!-- Settings Drawer (Minimalist with optional "Remember Key" toggle) -->
+  <section id="settingsPanel" class="settings-drawer hidden">
+    <div class="input-row">
+      <input type="password" id="apiKeyInput" placeholder="Вставьте Gemini API ключ (AIzaSy...)" autocomplete="off" />
+      <button id="toggleKeyVisBtn" class="mini-btn" title="Показать/Скрыть">👁️</button>
+      <button id="openAiStudioBtn" class="mini-btn" title="Взять ключ">🔗</button>
+    </div>
+    
+    <div class="settings-row">
+      <label class="checkbox-label" title="Сохраняет ключ в зашифрованном chrome.storage.local браузера">
+        <input type="checkbox" id="rememberKeyCheckbox" checked />
+        <span>Запомнить ключ безопасно в браузере</span>
+      </label>
+      <button id="saveKeyBtn" class="save-btn">Сохранить</button>
+    </div>
+    <div id="settingsStatus" class="status-tip"></div>
+  </section>
+
+  <!-- Main Action -->
+  <main class="main-content">
+    <div class="page-strip">
+      <span id="pageTitle" class="page-title">Считывание статьи...</span>
+      <button id="refreshBtn" class="mini-icon-btn" title="Обновить страницу">↻</button>
+    </div>
+
+    <button id="repurposeBtn" class="generate-btn">
+      ✨ Упаковать статью в посты
+    </button>
+
+    <!-- Clean Tab Navigation -->
+    <nav class="tabs-nav">
+      <button class="tab active" data-tab="telegram_post">Telegram</button>
+      <button class="tab" data-tab="whatsapp_post">WhatsApp</button>
+      <button class="tab" data-tab="x_thread">𝕏 Тред</button>
+      <button class="tab" data-tab="threads_post">Threads</button>
+      <button class="tab" data-tab="linkedin_post">LinkedIn</button>
+    </nav>
+
+    <!-- Editor / Result -->
+    <div class="editor-wrap">
+      <div class="editor-top">
+        <span id="activeFormatLabel" class="format-label">Telegram Дайджест</span>
+        <button id="copyBtn" class="copy-btn">📋 Скопировать</button>
+      </div>
+      <textarea id="outputEditor" placeholder="Здесь появится готовый пост. Можно сразу редактировать..."></textarea>
+      <div id="statusIndicator" class="engine-status">Готов к работе</div>
+    </div>
+
+    <!-- Quick 1-Click Share Strip -->
+    <div class="share-strip">
+      <button class="share-tag tg" data-network="telegram">Telegram</button>
+      <button class="share-tag wa" data-network="whatsapp">WhatsApp</button>
+      <button class="share-tag x" data-network="x">𝕏</button>
+      <button class="share-tag th" data-network="threads">Threads</button>
+      <button class="share-tag in" data-network="linkedin">LinkedIn</button>
+      <button class="share-tag vk" data-network="vk">ВК</button>
+    </div>
+  </main>
+
+  <!-- Clean Footer with Dev Link -->
+  <footer class="footer">
+    <a href="https://fess.by" target="_blank" rel="noopener noreferrer" class="dev-link">
+      Разработчик: <b>fess.by</b>
+    </a>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
