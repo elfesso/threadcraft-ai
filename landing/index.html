@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThreadCraft AI</title>
+  <meta name="description" content="Chrome extension that turns any article into viral posts for X, Threads, Telegram, WhatsApp and LinkedIn. 18 languages. Steal My Style." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#070b14;--surface:#0f1629;--border:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--primary:#6366f1}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--border)}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+    .logo-mark{width:32px;height:32px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:8px;display:grid;place-items:center}
+    .nav-right{display:flex;align-items:center;gap:12px}
+    select#langSelect{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:13px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;border:none;cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff}
+    .btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+    .hero{text-align:center;padding:80px 0 60px}
+    .badge{display:inline-block;background:rgba(99,102,241,.15);color:#a5b4fc;border:1px solid rgba(99,102,241,.3);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;margin-bottom:24px}
+    h1{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:18px;background:linear-gradient(180deg,#fff,#cbd5e1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .hero-sub{font-size:18px;color:var(--muted);max-width:560px;margin:0 auto 32px}
+    .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .platforms{display:flex;justify-content:center;gap:10px;margin-top:40px;flex-wrap:wrap}
+    .platform-pill{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted)}
+    .features{padding:60px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
+    .card-icon{width:40px;height:40px;border-radius:10px;background:rgba(99,102,241,.15);display:grid;place-items:center;font-size:18px;margin-bottom:14px}
+    .card h3{font-size:16px;font-weight:700;margin-bottom:8px}
+    .card p{font-size:14px;color:var(--muted)}
+    .section-title{text-align:center;font-size:28px;font-weight:800;margin-bottom:40px}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding-bottom:80px}
+    .step{text-align:center}
+    .step-num{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:grid;place-items:center;font-weight:700;font-size:14px;margin:0 auto 14px}
+    .step h3{font-size:15px;margin-bottom:6px}
+    .step p{font-size:13px;color:var(--muted)}
+    .langs-strip{text-align:center;padding:40px 0 60px;border-top:1px solid var(--border)}
+    .langs-strip p{color:var(--muted);font-size:14px;margin-bottom:16px}
+    .lang-flags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+    .lang-flag{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:12px;color:var(--muted)}
+    footer{border-top:1px solid var(--border);padding:28px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
+    footer a{color:#a5b4fc;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="logo"><div class="logo-mark">✦</div><span>ThreadCraft AI</span></div>
+      <div class="nav-right">
+        <select id="langSelect">
+          <option value="en">English</option><option value="ru">Русский</option><option value="es">Español</option>
+          <option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português</option>
+          <option value="it">Italiano</option><option value="tr">Türkçe</option><option value="pl">Polski</option>
+          <option value="uk">Українська</option>
+        </select>
+        <a href="https://github.com/elfesso/threadcraft-ai" class="btn btn-ghost" target="_blank">GitHub</a>
+        <a href="#download" class="btn btn-primary" data-i18n="cta">Get Extension</a>
+      </div>
+    </nav>
+    <section class="hero">
+      <div class="badge" data-i18n="badge">Chrome Extension · Gemini AI · 18 languages</div>
+      <h1 data-i18n="headline">Any article → viral posts<br>in one click</h1>
+      <p class="hero-sub" data-i18n="sub">Turn Medium, Habr, Substack or any webpage into ready posts for X, Threads, Telegram, WhatsApp and LinkedIn.</p>
+      <div class="hero-cta">
+        <a href="#download" class="btn btn-primary" data-i18n="ctaPrimary">Install free</a>
+        <a href="https://github.com/elfesso/threadcraft-ai" class="btn btn-ghost" target="_blank" data-i18n="ctaSecondary">View on GitHub</a>
+      </div>
+      <div class="platforms">
+        <span class="platform-pill">𝕏 X</span><span class="platform-pill">Threads</span><span class="platform-pill">Telegram</span>
+        <span class="platform-pill">WhatsApp</span><span class="platform-pill">LinkedIn</span><span class="platform-pill">VK</span>
+      </div>
+    </section>
+    <section class="features">
+      <div class="card"><div class="card-icon">⚡</div><h3 data-i18n="f1t">1-click repurpose</h3><p data-i18n="f1d">Open any article, click — get 5 formats at once.</p></div>
+      <div class="card"><div class="card-icon">🌍</div><h3 data-i18n="f2t">18 languages</h3><p data-i18n="f2d">Generate posts in Russian, English, Spanish, German, Japanese and more.</p></div>
+      <div class="card"><div class="card-icon">✍️</div><h3 data-i18n="f3t">Steal My Style</h3><p data-i18n="f3d">Paste your best posts — AI matches your tone and style.</p></div>
+      <div class="card"><div class="card-icon">🔒</div><h3 data-i18n="f4t">Your key, your data</h3><p data-i18n="f4d">Works with your Gemini API key. Nothing stored on our servers.</p></div>
+    </section>
+    <h2 class="section-title" data-i18n="howTitle">How it works</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3 data-i18n="s1t">Install</h3><p data-i18n="s1d">Load in Chrome (Developer mode).</p></div>
+      <div class="step"><div class="step-num">2</div><h3 data-i18n="s2t">Add Gemini key</h3><p data-i18n="s2d">Free key from Google AI Studio.</p></div>
+      <div class="step"><div class="step-num">3</div><h3 data-i18n="s3t">Open an article</h3><p data-i18n="s3d">Any page. Click Turn into posts.</p></div>
+      <div class="step"><div class="step-num">4</div><h3 data-i18n="s4t">Publish</h3><p data-i18n="s4d">Copy or 1-click share.</p></div>
+    </div>
+    <section class="langs-strip" id="download">
+      <p data-i18n="langsLabel">Post generation works in:</p>
+      <div class="lang-flags">
+        <span class="lang-flag">RU</span><span class="lang-flag">EN</span><span class="lang-flag">ES</span><span class="lang-flag">DE</span>
+        <span class="lang-flag">FR</span><span class="lang-flag">PT</span><span class="lang-flag">IT</span><span class="lang-flag">TR</span>
+        <span class="lang-flag">PL</span><span class="lang-flag">UK</span><span class="lang-flag">JA</span><span class="lang-flag">KO</span>
+        <span class="lang-flag">ZH</span><span class="lang-flag">AR</span><span class="lang-flag">HI</span><span class="lang-flag">ID</span>
+        <span class="lang-flag">VI</span><span class="lang-flag">NL</span>
+      </div>
+      <div style="margin-top:32px">
+        <a href="https://github.com/elfesso/threadcraft-ai" class="btn btn-primary" target="_blank" data-i18n="downloadCta">Download from GitHub</a>
+      </div>
+    </section>
+    <footer>
+      <div>© 2026 ThreadCraft AI · <a href="https://fess.by" target="_blank">fess.by</a></div>
+      <div><a href="https://github.com/elfesso/threadcraft-ai" target="_blank">GitHub</a> · MIT</div>
+    </footer>
+  </div>
+  <script>
+    const I18N={en:{badge:"Chrome Extension · Gemini AI · 18 languages",headline:"Any article → viral posts<br>in one click",sub:"Turn Medium, Habr, Substack or any webpage into ready posts for X, Threads, Telegram, WhatsApp and LinkedIn.",cta:"Get Extension",ctaPrimary:"Install free",ctaSecondary:"View on GitHub",f1t:"1-click repurpose",f1d:"Open any article, click — get 5 formats at once.",f2t:"18 languages",f2d:"Generate posts in Russian, English, Spanish, German, Japanese and more.",f3t:"Steal My Style",f3d:"Paste your best posts — AI matches your tone and style.",f4t:"Your key, your data",f4d:"Works with your Gemini API key. Nothing stored on our servers.",howTitle:"How it works",s1t:"Install",s1d:"Load in Chrome (Developer mode).",s2t:"Add Gemini key",s2d:"Free key from Google AI Studio.",s3t:"Open an article",s3d:"Any page. Click Turn into posts.",s4t:"Publish",s4d:"Copy or 1-click share.",langsLabel:"Post generation works in:",downloadCta:"Download from GitHub"},ru:{badge:"Chrome-расширение · Gemini AI · 18 языков",headline:"Любая статья → вирусные посты<br>в один клик",sub:"Превращайте Medium, Habr, Substack или любую страницу в готовые посты для X, Threads, Telegram, WhatsApp и LinkedIn.",cta:"Скачать",ctaPrimary:"Установить бесплатно",ctaSecondary:"Смотреть на GitHub",f1t:"1 клик — 5 форматов",f1d:"Откройте статью, нажмите кнопку — получите посты сразу.",f2t:"18 языков",f2d:"Генерируйте на русском, английском, испанском, немецком, японском и других.",f3t:"Steal My Style",f3d:"Вставьте свои лучшие посты — ИИ копирует тон и стиль.",f4t:"Ваш ключ, ваши данные",f4d:"Работает с вашим Gemini API ключом. Ничего не хранится у нас.",howTitle:"Как это работает",s1t:"Установите",s1d:"Загрузите в Chrome (режим разработчика).",s2t:"Добавьте ключ Gemini",s2d:"Бесплатный ключ в Google AI Studio.",s3t:"Откройте статью",s3d:"Любая страница. Нажмите «Упаковать».",s4t:"Публикуйте",s4d:"Копируйте или шарьте в 1 клик.",langsLabel:"Генерация постов работает на:",downloadCta:"Скачать с GitHub"},es:{badge:"Extensión Chrome · Gemini AI · 18 idiomas",headline:"Cualquier artículo → posts virales<br>en un clic",sub:"Convierte Medium o cualquier página en posts listos para X, Threads, Telegram, WhatsApp y LinkedIn.",cta:"Obtener extensión",ctaPrimary:"Instalar gratis",ctaSecondary:"Ver en GitHub",f1t:"1 clic, 5 formatos",f1d:"Abre un artículo, pulsa — posts para todas las plataformas.",f2t:"18 idiomas",f2d:"Genera posts en español, inglés, ruso, alemán, japonés y más.",f3t:"Steal My Style",f3d:"Pega tus mejores posts — la IA copia tu tono y estilo.",f4t:"Tu clave, tus datos",f4d:"Funciona con tu clave Gemini. Nada se guarda en nuestros servidores.",howTitle:"Cómo funciona",s1t:"Instala",s1d:"Carga en Chrome (modo desarrollador).",s2t:"Añade clave Gemini",s2d:"Clave gratis en Google AI Studio.",s3t:"Abre un artículo",s3d:"Cualquier página. Pulsa Convertir.",s4t:"Publica",s4d:"Copia o comparte en 1 clic.",langsLabel:"La generación funciona en:",downloadCta:"Descargar desde GitHub"},de:{badge:"Chrome-Erweiterung · Gemini AI · 18 Sprachen",headline:"Jeder Artikel → virale Posts<br>mit einem Klick",sub:"Verwandle Medium oder jede Webseite in fertige Posts für X, Threads, Telegram, WhatsApp und LinkedIn.",cta:"Erweiterung holen",ctaPrimary:"Kostenlos installieren",ctaSecondary:"Auf GitHub",f1t:"1 Klick, 5 Formate",f1d:"Artikel öffnen, klicken — Posts für alle Plattformen.",f2t:"18 Sprachen",f2d:"Posts auf Deutsch, Englisch, Russisch, Spanisch, Japanisch und mehr.",f3t:"Steal My Style",f3d:"Beste Posts einfügen — KI übernimmt Ton und Stil.",f4t:"Dein Schlüssel, deine Daten",f4d:"Mit deinem Gemini-API-Schlüssel. Nichts wird bei uns gespeichert.",howTitle:"So funktioniert's",s1t:"Installieren",s1d:"In Chrome laden (Entwicklermodus).",s2t:"Gemini-Schlüssel",s2d:"Kostenlos bei Google AI Studio.",s3t:"Artikel öffnen",s3d:"Beliebige Seite. Auf Umwandeln klicken.",s4t:"Veröffentlichen",s4d:"Kopieren oder mit 1 Klick teilen.",langsLabel:"Post-Generierung in:",downloadCta:"Von GitHub herunterladen"},fr:{badge:"Extension Chrome · Gemini AI · 18 langues",headline:"N'importe quel article → posts viraux<br>en un clic",sub:"Transformez Medium ou n'importe quelle page en posts pour X, Threads, Telegram, WhatsApp et LinkedIn.",cta:"Obtenir l'extension",ctaPrimary:"Installer gratuitement",ctaSecondary:"Voir sur GitHub",f1t:"1 clic, 5 formats",f1d:"Ouvrez un article, cliquez — posts pour toutes les plateformes.",f2t:"18 langues",f2d:"Posts en français, anglais, russe, espagnol, japonais et plus.",f3t:"Steal My Style",f3d:"Collez vos meilleurs posts — l'IA imite votre style.",f4t:"Votre clé, vos données",f4d:"Avec votre clé Gemini. Rien n'est stocké chez nous.",howTitle:"Comment ça marche",s1t:"Installer",s1d:"Chargez dans Chrome (mode développeur).",s2t:"Clé Gemini",s2d:"Clé gratuite sur Google AI Studio.",s3t:"Ouvrir un article",s3d:"N'importe quelle page. Cliquez Transformer.",s4t:"Publier",s4d:"Copiez ou partagez en 1 clic.",langsLabel:"Génération de posts en :",downloadCta:"Télécharger depuis GitHub"},pt:{badge:"Extensão Chrome · Gemini AI · 18 idiomas",headline:"Qualquer artigo → posts virais<br>em um clique",sub:"Transforme Medium ou qualquer página em posts para X, Threads, Telegram, WhatsApp e LinkedIn.",cta:"Obter extensão",ctaPrimary:"Instalar grátis",ctaSecondary:"Ver no GitHub",f1t:"1 clique, 5 formatos",f1d:"Abra um artigo, clique — posts para todas as plataformas.",f2t:"18 idiomas",f2d:"Posts em português, inglês, russo, espanhol, japonês e mais.",f3t:"Steal My Style",f3d:"Cole seus melhores posts — a IA copia seu estilo.",f4t:"Sua chave, seus dados",f4d:"Com sua chave Gemini. Nada é armazenado conosco.",howTitle:"Como funciona",s1t:"Instalar",s1d:"Carregue no Chrome (modo desenvolvedor).",s2t:"Chave Gemini",s2d:"Chave grátis no Google AI Studio.",s3t:"Abrir um artigo",s3d:"Qualquer página. Clique Transformar.",s4t:"Publicar",s4d:"Copie ou compartilhe em 1 clique.",langsLabel:"Geração de posts em:",downloadCta:"Baixar do GitHub"},it:{badge:"Estensione Chrome · Gemini AI · 18 lingue",headline:"Qualsiasi articolo → post virali<br>in un clic",sub:"Trasforma Medium o qualsiasi pagina in post per X, Threads, Telegram, WhatsApp e LinkedIn.",cta:"Ottieni estensione",ctaPrimary:"Installa gratis",ctaSecondary:"Vedi su GitHub",f1t:"1 clic, 5 formati",f1d:"Apri un articolo, clicca — post per tutte le piattaforme.",f2t:"18 lingue",f2d:"Post in italiano, inglese, russo, spagnolo, giapponese e altro.",f3t:"Steal My Style",f3d:"Incolla i tuoi post migliori — l'IA copia il tuo stile.",f4t:"La tua chiave, i tuoi dati",f4d:"Con la tua chiave Gemini. Nulla salvato sui nostri server.",howTitle:"Come funziona",s1t:"Installa",s1d:"Carica in Chrome (modalità sviluppatore).",s2t:"Chiave Gemini",s2d:"Chiave gratis su Google AI Studio.",s3t:"Apri un articolo",s3d:"Qualsiasi pagina. Clicca Trasforma.",s4t:"Pubblica",s4d:"Copia o condividi in 1 clic.",langsLabel:"Generazione post in:",downloadCta:"Scarica da GitHub"},tr:{badge:"Chrome Uzantısı · Gemini AI · 18 dil",headline:"Herhangi bir makale → viral gönderiler<br>tek tıkla",sub:"Medium veya herhangi bir sayfayı X, Threads, Telegram, WhatsApp ve LinkedIn için hazır gönderilere dönüştürün.",cta:"Uzantıyı al",ctaPrimary:"Ücretsiz yükle",ctaSecondary:"GitHub'da gör",f1t:"1 tık, 5 format",f1d:"Makaleyi açın, tıklayın — tüm platformlar için gönderiler.",f2t:"18 dil",f2d:"Türkçe, İngilizce, Rusça, İspanyolca, Japonca ve daha fazlasında.",f3t:"Steal My Style",f3d:"En iyi gönderilerinizi yapıştırın — yapay zeka stilinizi kopyalar.",f4t:"Sizin anahtarınız",f4d:"Gemini API anahtarınızla çalışır. Sunucularımızda saklanmaz.",howTitle:"Nasıl çalışır",s1t:"Yükle",s1d:"Chrome'a yükleyin (geliştirici modu).",s2t:"Gemini anahtarı",s2d:"Google AI Studio'dan ücretsiz anahtar.",s3t:"Makale aç",s3d:"Herhangi bir sayfa. Dönüştür'e tıklayın.",s4t:"Yayınla",s4d:"Kopyalayın veya 1 tıkla paylaşın.",langsLabel:"Gönderi oluşturma dilleri:",downloadCta:"GitHub'dan indir"},pl:{badge:"Rozszerzenie Chrome · Gemini AI · 18 języków",headline:"Dowolny artykuł → viralowe posty<br>w jedno kliknięcie",sub:"Zamień Medium lub dowolną stronę w posty na X, Threads, Telegram, WhatsApp i LinkedIn.",cta:"Pobierz rozszerzenie",ctaPrimary:"Zainstaluj za darmo",ctaSecondary:"Zobacz na GitHub",f1t:"1 klik, 5 formatów",f1d:"Otwórz artykuł, kliknij — posty na wszystkie platformy.",f2t:"18 języków",f2d:"Posty po polsku, angielsku, rosyjsku, hiszpańsku, japońsku i więcej.",f3t:"Steal My Style",f3d:"Wklej swoje najlepsze posty — AI skopiuje styl.",f4t:"Twój klucz, Twoje dane",f4d:"Z Twoim kluczem Gemini. Nic nie przechowujemy.",howTitle:"Jak to działa",s1t:"Zainstaluj",s1d:"Załaduj w Chrome (tryb dewelopera).",s2t:"Klucz Gemini",s2d:"Darmowy klucz z Google AI Studio.",s3t:"Otwórz artykuł",s3d:"Dowolna strona. Kliknij Zamień.",s4t:"Opublikuj",s4d:"Kopiuj lub udostępniaj 1 kliknięciem.",langsLabel:"Generowanie postów w:",downloadCta:"Pobierz z GitHub"},uk:{badge:"Chrome-розширення · Gemini AI · 18 мов",headline:"Будь-яка стаття → вірусні пости<br>в один клік",sub:"Перетворюйте Medium, Habr або будь-яку сторінку на пости для X, Threads, Telegram, WhatsApp і LinkedIn.",cta:"Завантажити",ctaPrimary:"Встановити безкоштовно",ctaSecondary:"Дивитися на GitHub",f1t:"1 клік — 5 форматів",f1d:"Відкрийте статтю, натисніть — пости одразу.",f2t:"18 мов",f2d:"Пости українською, російською, англійською, іспанською, японською та іншими.",f3t:"Steal My Style",f3d:"Вставте свої найкращі пости — ШІ копіює стиль.",f4t:"Ваш ключ, ваші дані",f4d:"З вашим Gemini API ключем. Нічого не зберігаємо.",howTitle:"Як це працює",s1t:"Встановіть",s1d:"Завантажте в Chrome (режим розробника).",s2t:"Ключ Gemini",s2d:"Безкоштовний ключ у Google AI Studio.",s3t:"Відкрийте статтю",s3d:"Будь-яка сторінка. Натисніть Упакувати.",s4t:"Публікуйте",s4d:"Копіюйте або шеріть в 1 клік.",langsLabel:"Генерація постів мовами:",downloadCta:"Завантажити з GitHub"}};
+    function applyLang(lang){const d=I18N[lang]||I18N.en;document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");if(d[k])el.innerHTML=d[k]});document.documentElement.lang=lang;localStorage.setItem("tc_lang",lang)}
+    const sel=document.getElementById("langSelect");const saved=localStorage.getItem("tc_lang")||(navigator.language||"en").slice(0,2);const init=I18N[saved]?saved:"en";sel.value=init;applyLang(init);sel.addEventListener("change",e=>applyLang(e.target.value));
+  </script>
+</body>
+</html>
